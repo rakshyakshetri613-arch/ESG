@@ -1,0 +1,58 @@
+{
+  "agent_name": "ESG Sustainability Support Assistant",
+  "platform": "Dialogflow CX design specification",
+  "purpose": "Support employees in reporting sustainability incidents and ESG operational concerns.",
+  "intents": [
+    {
+      "display_name": "report.sustainability.incident",
+      "training_phrases": [
+        "I need to report a water leak",
+        "The bins are contaminated",
+        "The air conditioning is running overnight",
+        "An accessible entrance is blocked",
+        "A supplier may not meet our sustainability policy"
+      ]
+    },
+    {
+      "display_name": "ask.energy.guidance",
+      "training_phrases": ["How can I reduce energy use?", "What should I do about lights left on?"]
+    },
+    {
+      "display_name": "ask.waste.recycling",
+      "training_phrases": ["Which bin should I use?", "How do I report recycling contamination?"]
+    },
+    {
+      "display_name": "request.status",
+      "training_phrases": ["Can I check my report?", "What happens next?"]
+    },
+    {
+      "display_name": "goodbye",
+      "training_phrases": ["thanks", "that's all", "goodbye"]
+    }
+  ],
+  "entities_or_parameters": [
+    {"name": "issue_type", "entity_type": "custom", "examples": ["water leak", "energy waste", "recycling contamination", "supplier policy", "accessibility barrier"]},
+    {"name": "location", "entity_type": "free_text", "examples": ["Building C", "main entrance", "Level 2 kitchen"]},
+    {"name": "duration", "entity_type": "free_text", "examples": ["all morning", "two days", "overnight"]},
+    {"name": "contact_permission", "entity_type": "yes_no", "examples": ["yes", "no"]}
+  ],
+  "pages": [
+    {"name": "Start", "entry_fulfillment": "Welcome user and explain ESG reporting scope."},
+    {"name": "Collect Issue Type", "form_parameters": ["issue_type"], "no_match": "Ask user to choose water, energy, waste, procurement, accessibility or governance."},
+    {"name": "Collect Location", "form_parameters": ["location"], "no_match": "Ask for building, floor or area in simple terms."},
+    {"name": "Collect Duration", "form_parameters": ["duration"], "no_match": "Ask how long the problem has been occurring."},
+    {"name": "Collect Contact Permission", "form_parameters": ["contact_permission"], "no_match": "Ask whether human follow-up is allowed."},
+    {"name": "Route and Confirm", "entry_fulfillment": "Summarise ticket and route to correct team based on issue and urgency."}
+  ],
+  "conditional_routes": [
+    {"condition": "issue_type contains accessibility OR description contains blocked", "target": "Accessibility and Inclusion Office", "priority": "critical"},
+    {"condition": "issue_type contains leak OR duration contains all morning", "target": "Facilities Maintenance Team", "priority": "high"},
+    {"condition": "issue_type contains supplier", "target": "Procurement Governance Team", "priority": "medium"},
+    {"condition": "otherwise", "target": "ESG Operations Desk", "priority": "standard"}
+  ],
+  "fallbacks": [
+    "I could not clearly identify the ESG issue. Please describe it as water, energy, waste, supplier, accessibility or governance.",
+    "I still do not have enough information. I can create a general ESG ticket and a human reviewer will classify it."
+  ],
+  "endpoint": "Create structured ESG ticket for human review. Production implementation could send this to ServiceNow, Jira Service Management, Microsoft Power Automate or an Azure queue."
+}

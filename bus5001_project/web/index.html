@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BUS5001 ESG Analytics Automation Prototype</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">BUS5001 Assessment 3 Prototype</p>
+      <h1>ESG Sustainability Support Assistant</h1>
+      <p class="lead">A local evidence app demonstrating chatbot automation, structured ESG message triage, baseline comparison, and cloud deployment design.</p>
+    </div>
+    <div class="hero-card" aria-label="prototype metrics">
+      <strong>Prototype scope</strong>
+      <span>5 intents</span>
+      <span>4 required parameters</span>
+      <span>1 escalation decision</span>
+      <span>JSON triage output</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel" id="overview">
+      <h2>Workflow overview</h2>
+      <div class="grid cards">
+        <article>
+          <h3>1. Report issue</h3>
+          <p>Employee reports water, energy, waste, supplier or accessibility issues in plain language.</p>
+        </article>
+        <article>
+          <h3>2. Collect details</h3>
+          <p>The assistant captures issue type, location, duration, description and contact permission.</p>
+        </article>
+        <article>
+          <h3>3. Assess urgency</h3>
+          <p>Rules and LLM-style classification assign category, urgency, sentiment and follow-up need.</p>
+        </article>
+        <article>
+          <h3>4. Escalate</h3>
+          <p>Priority cases are routed to Facilities, Accessibility, Procurement or ESG Governance teams.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel split" id="chatbot">
+      <div>
+        <h2>Q1 ESG chatbot demonstration</h2>
+        <p class="muted">Type a message or use the guided buttons. The flow mirrors the Dialogflow CX design in the project documentation.</p>
+        <div class="quick-actions">
+          <button data-msg="I need to report a water leak">Water leak</button>
+          <button data-msg="The accessible entrance is blocked">Accessibility issue</button>
+          <button data-msg="Recycling bins are contaminated">Waste issue</button>
+        </div>
+        <div class="chat-box" id="chatBox" aria-live="polite"></div>
+        <div class="chat-input">
+          <input id="chatInput" type="text" placeholder="Type your message..." aria-label="chat input">
+          <button id="sendChat">Send</button>
+        </div>
+      </div>
+      <aside class="ticket-card">
+        <h3>Structured ticket preview</h3>
+        <pre id="ticketPreview">No ticket yet. Complete the chatbot flow to preview collected ESG data.</pre>
+      </aside>
+    </section>
+
+    <section class="panel split" id="triage">
+      <div>
+        <h2>Q3 LLM-style ESG message triage</h2>
+        <p class="muted">The prototype returns JSON only, then compares the result with a simple rule-based baseline.</p>
+        <textarea id="triageInput" rows="6">The accessible entrance near the main building has been blocked for two days.</textarea>
+        <div class="quick-actions">
+          <button class="sample" data-text="There is a water leak in Building C that has been running all morning.">Sample: water leak</button>
+          <button class="sample" data-text="I want to report that one of our suppliers may not meet our sustainability policy.">Sample: supplier policy</button>
+          <button id="runTriage">Run triage</button>
+        </div>
+      </div>
+      <aside>
+        <h3>Model JSON output</h3>
+        <pre id="triageOutput"></pre>
+        <h3>Baseline comparison</h3>
+        <pre id="baselineOutput"></pre>
+      </aside>
+    </section>
+
+    <section class="panel" id="notebooklm">
+      <h2>Q4 NotebookLM-style evaluation evidence</h2>
+      <div class="grid cards">
+        <article>
+          <h3>Source-grounded chat</h3>
+          <p>Useful for asking questions against uploaded ESG policy and lecture documents, but must still be checked against source citations.</p>
+        </article>
+        <article>
+          <h3>Study guide and briefing</h3>
+          <p>Turns long documents into summaries, briefing notes and revision questions for students or analysts.</p>
+        </article>
+        <article>
+          <h3>Audio overview</h3>
+          <p>Supports listening-based revision, but may simplify nuance and should not replace reading original sources.</p>
+        </article>
+        <article>
+          <h3>Research limits</h3>
+          <p>Best used as an assistant with human verification, not as a single authoritative source.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Local prototype prepared for BUS5001 evidence. Replace report placeholders with final Microsoft Stream and GitHub links before submission.</p>
+  </footer>
+
+  <script src="static/script.js"></script>
+</body>
+</html>
